@@ -1,5 +1,5 @@
 from datetime import datetime, timedelta
-from typing import List
+from typing import List, Optional
 
 
 class EbbinghausAlgorithm:
@@ -22,14 +22,20 @@ class EbbinghausAlgorithm:
     ]
     
     @staticmethod
-    def calculate_next_review(review_count: int, is_correct: bool, current_time: datetime = None) -> datetime:
+    def calculate_next_review(
+        review_count: int, 
+        is_correct: bool, 
+        current_time: Optional[datetime] = None,
+        difficulty: str = 'medium'
+    ) -> datetime:
         """
-        根据复习次数和记忆结果计算下次复习时间
+        根据复习次数、记忆结果和单词难度计算下次复习时间
         
         Args:
             review_count: 已复习次数
             is_correct: 当前记忆是否正确
             current_time: 当前时间，默认为现在
+            difficulty: 单词难度 (easy, medium, hard)
             
         Returns:
             下次复习时间
@@ -44,6 +50,9 @@ class EbbinghausAlgorithm:
             interval_days = EbbinghausAlgorithm.INTERVALS[review_count]
         else:
             interval_days = EbbinghausAlgorithm.INTERVALS[-1] * 2
+        
+        multiplier = EbbinghausAlgorithm.get_difficulty_multiplier(difficulty)
+        interval_days = interval_days * multiplier
         
         return current_time + timedelta(days=interval_days)
     
@@ -92,7 +101,7 @@ class EbbinghausAlgorithm:
         return 'reviewing'
     
     @staticmethod
-    def is_due_for_review(next_review: datetime, current_time: datetime = None) -> bool:
+    def is_due_for_review(next_review: Optional[datetime], current_time: Optional[datetime] = None) -> bool:
         """
         判断单词是否到期需要复习
         

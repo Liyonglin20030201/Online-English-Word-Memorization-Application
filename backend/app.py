@@ -1,12 +1,8 @@
 import os
 from flask import Flask
-from flask_sqlalchemy import SQLAlchemy
-from flask_login import LoginManager
 from flask_cors import CORS
 from config import Config
-
-db = SQLAlchemy()
-login_manager = LoginManager()
+from extensions import db, login_manager
 
 
 def create_app(config_class=Config):
